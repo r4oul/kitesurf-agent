@@ -368,6 +368,14 @@ STATIONS: list[dict] = [
         # range. Numerically verified a blanket phase shift does NOT resolve
         # it. Needs amplitude/M4 re-tuning against multi-day data, not
         # another single-point phase nudge. Phases left unchanged.
+        # 2026-11-30 weekly drift check vs tidetimes.org.uk: avg -33.25 min
+        # (lows -9,-19; highs -55,-50). Lows now running EARLY — a sign flip
+        # from the Nov-1 reading (lows were +13 to +19 LATE then); highs
+        # stayed early but deepened (-46/-47 → -50/-55). Per-extreme spread
+        # (9 to 55 min) is too wide and the low-tide sign flipped week to
+        # week — consistent with noisy symptoms of the known M4 amplitude-
+        # ratio issue, not a confirmed uniform phase drift. No phase
+        # correction applied; still needs amplitude re-tuning, not a nudge.
         "constituents": {
             "Z0": 6.725,
             "M2":  {"amp": 4.225, "phase": 171.0},
@@ -399,6 +407,14 @@ STATIONS: list[dict] = [
         # drift. Numerically verified a blanket phase shift only partially
         # helps (residual still ±15 min, same oscillating character) — left
         # phases unchanged pending proper amplitude re-tuning.
+        # 2026-11-30 weekly drift check vs tidetimes.org.uk: avg -21.5 min
+        # (lows -7,-19; highs -32,-28) — just over the 20 min threshold, but
+        # per-extreme spread (7 to 32 min, ~4.5x) is the same non-uniform
+        # signature already diagnosed here as an M4 amplitude-ratio issue,
+        # and a blanket phase shift was already numerically verified above
+        # to only partially fix this station. Treated as continuing noise
+        # from that known structural issue, not confirmed new phase drift.
+        # Phases left unchanged.
         "constituents": {
             "Z0": 4.575,
             "M2":  {"amp": 2.625, "phase": 157.5},
