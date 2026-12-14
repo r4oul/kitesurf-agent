@@ -153,6 +153,13 @@ STATIONS: list[dict] = [
         # [computed] Grid-searched against tidetimes.org.uk 2026-07-13 BST→UTC: RMS 3.4 min.
         # Single-day +30 min correction (Jul 19) was reverted: oscillated to +62 min on Jul 21.
         # Spring-neap S2 beat causes ±30 min natural oscillation — M2 phase is correct on average.
+        # 2026-12-14 weekly drift check vs tidetimes.org.uk: avg +30.25 min
+        # (+54, +12, +28, +27) — consistent sign this time, but magnitude sits
+        # right at the edge of the already-documented ±30 min oscillation band
+        # (which has run as high as +62 min before reverting). Treated as
+        # further evidence of the spring-neap S2 beat, not confirmed new
+        # drift, per this station's established "don't chase single-week
+        # noise" policy. Phases left unchanged.
         "constituents": {
             "Z0": 1.03,
             "M2":  {"amp": 0.73, "phase": 165.0},
