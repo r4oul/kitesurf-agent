@@ -58,16 +58,24 @@ STATIONS: list[dict] = [
         # daily extremes. Phases shifted -29 min to compensate.
         # -29 min → M2-14.0°, S2-14.5°, N2-13.7°, K2-14.5°, K1-7.3°, O1-6.7°,
         # M4-28.0°, MS4-28.5°. Single-day snapshot — second data point pending.
+        # 2026-12-21 weekly drift check vs tidetimes.org.uk: avg +25.5 min LATE
+        # (+33, +28, +18, +23), consistent direction with the Aug-25 baseline —
+        # the -29 min fix hadn't held (or fresh drift of similar size recurred).
+        # Clean phase-shift case, no noise exception for this station →
+        # further -25.5 min correction applied.
+        # -25.5 min → M2-12.3°, S2-12.75°, N2-12.1°, K2-12.8°, K1-6.4°, O1-5.9°,
+        # M4-24.6°, MS4-25.1°. Post-correction residual re-checked against same
+        # data (see verification note below in commit).
         "constituents": {
             "Z0": 2.80,
-            "M2":  {"amp": 1.45, "phase": 319.3},
-            "S2":  {"amp": 0.50, "phase": 344.5},
-            "N2":  {"amp": 0.28, "phase": 296.2},
-            "K2":  {"amp": 0.14, "phase": 344.6},
-            "K1":  {"amp": 0.07, "phase": 343.7},
-            "O1":  {"amp": 0.05, "phase": 303.5},
-            "M4":  {"amp": 0.10, "phase": 44.5},
-            "MS4": {"amp": 0.06, "phase": 330.8},
+            "M2":  {"amp": 1.45, "phase": 307.0},
+            "S2":  {"amp": 0.50, "phase": 331.8},
+            "N2":  {"amp": 0.28, "phase": 284.1},
+            "K2":  {"amp": 0.14, "phase": 331.8},
+            "K1":  {"amp": 0.07, "phase": 337.3},
+            "O1":  {"amp": 0.05, "phase": 297.6},
+            "M4":  {"amp": 0.10, "phase": 19.9},
+            "MS4": {"amp": 0.06, "phase": 305.7},
         },
     },
     {
@@ -153,6 +161,12 @@ STATIONS: list[dict] = [
         # [computed] Grid-searched against tidetimes.org.uk 2026-07-13 BST→UTC: RMS 3.4 min.
         # Single-day +30 min correction (Jul 19) was reverted: oscillated to +62 min on Jul 21.
         # Spring-neap S2 beat causes ±30 min natural oscillation — M2 phase is correct on average.
+        # 2026-12-21 weekly drift check vs tidetimes.org.uk: avg +20.5 min
+        # (+14, +23, +30, +15), all same sign but magnitude spread (14-30)
+        # consistent with the documented ±30 min S2 beat oscillation, not a
+        # clean phase-shift signature. Per this station's established
+        # noise-prone history, treated as oscillation noise, not confirmed
+        # drift. Phases left unchanged.
         "constituents": {
             "Z0": 1.03,
             "M2":  {"amp": 0.73, "phase": 165.0},
@@ -213,6 +227,10 @@ STATIONS: list[dict] = [
         # inconsistent with the documented baseline rather than confirmed new
         # drift — a single day's reading isn't enough to tell which pattern
         # is representative. Phases left unchanged; worth a third data point.
+        # 2026-12-21 weekly drift check vs tidetimes.org.uk (third data
+        # point): avg +13.0 min (+11, +11, +13, +17) — within the ≤20 min
+        # hold threshold, resolving the Nov-1/Nov-2 back-and-forth. No code
+        # change.
         "constituents": {
             "Z0": 2.43,
             "M2":  {"amp": 1.43, "phase": 170.7},
@@ -274,6 +292,12 @@ STATIONS: list[dict] = [
         # (+42, +30, +30) — same direction as the Nov-1 reading, still inside
         # the documented ±47 min spring-neap band. Flagged as noise again,
         # not new drift. Phases left unchanged.
+        # 2026-12-21 weekly drift check vs tidetimes.org.uk: avg +28.25 min
+        # (+35, +27, +28, +23) — a third consecutive same-direction reading,
+        # still inside the documented ±47 min spring-neap oscillation band.
+        # Per this station's established policy (prior corrections here were
+        # reverted after proving to be S2 beat noise), treated as noise, not
+        # confirmed drift. Phases left unchanged.
         "constituents": {
             "Z0": 2.85,
             "M2":  {"amp": 1.55, "phase": 169.0},
@@ -294,6 +318,9 @@ STATIONS: list[dict] = [
         # running -20 to -29 min EARLY (avg -25.25) across all 4 daily extremes,
         # consistent in direction — a clean phase-shift case. +25.25 min
         # correction applied. Post-correction residual ≤10 min on same data.
+        # 2026-12-21 weekly drift check vs tidetimes.org.uk: avg +6.25 min
+        # (+16, +2, +6, +1) — well within the ≤20 min hold threshold.
+        # Nov-1 correction is holding well. No code change.
         "constituents": {
             "Z0": 3.23,
             "M2":  {"amp": 1.73, "phase": 152.2},
@@ -368,6 +395,13 @@ STATIONS: list[dict] = [
         # range. Numerically verified a blanket phase shift does NOT resolve
         # it. Needs amplitude/M4 re-tuning against multi-day data, not
         # another single-point phase nudge. Phases left unchanged.
+        # 2026-12-21 weekly drift check vs tidetimes.org.uk: avg -19.75 min
+        # (-31, -12, -23, -13) — within the ≤20 min hold threshold, so
+        # calibration holds this week. Note the pattern has shifted from
+        # Nov-1's alternating low/high signs to all four extremes running
+        # EARLY (highs more so than lows) — still an asymmetric high/low
+        # magnitude consistent with the suspected M4 amplitude-ratio issue,
+        # just not alternating sign this time. No code change.
         "constituents": {
             "Z0": 6.725,
             "M2":  {"amp": 4.225, "phase": 171.0},
@@ -399,6 +433,9 @@ STATIONS: list[dict] = [
         # drift. Numerically verified a blanket phase shift only partially
         # helps (residual still ±15 min, same oscillating character) — left
         # phases unchanged pending proper amplitude re-tuning.
+        # 2026-12-21 weekly drift check vs tidetimes.org.uk: avg +8.25 min
+        # (-2, +20, +6, +9) — well within the ≤20 min hold threshold.
+        # Calibration holds. No code change.
         "constituents": {
             "Z0": 4.575,
             "M2":  {"amp": 2.625, "phase": 157.5},
