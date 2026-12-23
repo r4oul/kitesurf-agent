@@ -194,34 +194,35 @@ STATIONS: list[dict] = [
         "lat": 50.62,
         "lon": -3.42,
         # Admiralty: MHWS 4.4, MHWN 3.3, MLWN 1.5, MLWS 0.5
-        # Jul-17 correction (+72 min) overshot badly: 2026-08-25 check showed
-        # predictions running +58 to +85 min LATE (avg +68.5) vs tidetimes.org.uk
-        # (Exmouth Dock) across all 4 daily extremes — the original single-point
-        # fix looks to have been based on a bad reading. Phases shifted -68.5 min.
-        # -68.5 min → M2-33.1°, S2-34.2°, N2-32.5°, K2-34.3°, K1-17.2°, O1-15.9°,
-        # M4-66.2°. Single-day snapshot — second data point pending; also feeds
-        # Dawlish Warren and Duckpond (Exmouth) via nearest-station fallback.
-        # 2026-11-01 check vs tidetimes.co.uk (Exmouth Dock): lows +18 to +28
-        # min late, highs -9 to -14 min early — alternating sign, same
-        # shallow-water pattern as the Bristol Channel stations (milder here).
-        # Numerically verified a blanket phase shift does NOT improve the
-        # residual — needs M4 amplitude/phase re-tuning against multi-day
-        # data, not another single-point phase nudge. Phases left unchanged.
-        # 2026-11-02 weekly drift check vs tidetimes.org.uk: avg +30.3 min
-        # (+46, +16, +29) — all same sign this time, unlike the Nov-1 reading
-        # (which alternated sign between highs and lows). Flagged as noise/
-        # inconsistent with the documented baseline rather than confirmed new
-        # drift — a single day's reading isn't enough to tell which pattern
-        # is representative. Phases left unchanged; worth a third data point.
+        # 2026-12-23: REFITTED from a full year of tidetimes.org.uk (Exmouth Dock)
+        # extremes, 2025-12-20 → 2026-12-29 (1451 HW/LW, UTC). Replaces the
+        # history of single-day phase nudges, which kept overshooting because
+        # the error flips sign between springs and neaps — a constituent
+        # amplitude problem a phase shift can't fix. Method: linear least
+        # squares on height-at-extreme + zero-slope-at-extreme (slope weighted
+        # by 1/curvature so it acts as a timing residual, 4 Gauss-Newton
+        # iterations), all 12 constituents free (a full year separates S2/K2
+        # and K1/P1). MN4 + M6 added for the Exe's shallow-water asymmetry.
+        # Held-out weeks: timing median 9 min (was 25), p90 29 (was 65),
+        # height MAE 0.16 m (was 0.32). Remaining outliers (up to ~1.5 h) are
+        # extreme-neap days where the HW/LW stand is nearly flat and the exact
+        # extreme time is ill-defined. These are fitted "effective" constants,
+        # not Admiralty ones — refit from data rather than hand-nudging phases.
+        # Also feeds Dawlish Warren and Duckpond (Exmouth) via nearest station.
         "constituents": {
-            "Z0": 2.43,
-            "M2":  {"amp": 1.43, "phase": 170.7},
-            "S2":  {"amp": 0.53, "phase": 201.8},
-            "N2":  {"amp": 0.27, "phase": 157.6},
-            "K2":  {"amp": 0.14, "phase": 201.8},
-            "K1":  {"amp": 0.08, "phase": 262.9},
-            "O1":  {"amp": 0.05, "phase": 267.8},
-            "M4":  {"amp": 0.07, "phase": 160.4},
+            "Z0": 2.12,
+            "M2":  {"amp": 1.325, "phase": 169.6},
+            "S2":  {"amp": 0.375, "phase": 237.9},
+            "N2":  {"amp": 0.219, "phase": 159.4},
+            "K2":  {"amp": 0.097, "phase": 228.8},
+            "K1":  {"amp": 0.058, "phase": 123.8},
+            "O1":  {"amp": 0.041, "phase": 355.4},
+            "P1":  {"amp": 0.021, "phase": 298.9},
+            "Q1":  {"amp": 0.01, "phase": 305.9},
+            "M4":  {"amp": 0.043, "phase": 97.8},
+            "MS4": {"amp": 0.021, "phase": 168.0},
+            "MN4": {"amp": 0.015, "phase": 62.0},
+            "M6":  {"amp": 0.079, "phase": 300.8},
         },
     },
     {

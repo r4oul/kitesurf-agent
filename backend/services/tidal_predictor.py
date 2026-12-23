@@ -27,6 +27,8 @@ SPEEDS: dict[str, float] = {
     "Q1":  13.3986609,
     "M4":  57.9682084,
     "MS4": 58.9841042,
+    "MN4": 57.4238337,  # M2 + N2 — shallow-water compound (estuary stations)
+    "M6":  86.9523127,  # 3 × M2 — shallow-water overtide (estuary stations)
 }
 
 # Equilibrium arguments V0 at 2000-01-01 00:00 UTC (degrees)
@@ -43,6 +45,8 @@ V0_AT_EPOCH: dict[str, float] = {
     "Q1":  358.1,   # h - 3s + p - 90
     "M4":  273.0,   # 2 × V0(M2)
     "MS4": 136.5,   # V0(M2) + V0(S2)
+    "MN4": 144.6,   # V0(M2) + V0(N2)
+    "M6":   49.5,   # 3 × V0(M2)
 }
 
 
@@ -72,7 +76,7 @@ def _lunar_node_longitude(T_hours: float) -> float:
 # S2 and P1 are purely solar — no lunar nodal modulation (f=1, u=0).
 def nodal_factors(name: str, N_deg: float) -> tuple[float, float]:
     """Return (f, u_degrees) nodal correction for constituent `name` at node
-    longitude N_deg. M4/MS4 (compound shallow-water terms) derive from M2/S2."""
+    longitude N_deg. M4/MS4/MN4/M6 (compound shallow-water terms) derive from M2/S2."""
     n = math.radians(N_deg)
     cos_n, sin_n = math.cos(n), math.sin(n)
 
@@ -90,6 +94,12 @@ def nodal_factors(name: str, N_deg: float) -> tuple[float, float]:
     if name == "MS4":
         f_m2, u_m2 = nodal_factors("M2", N_deg)
         return f_m2, u_m2  # MS4 = M2 + S2; S2 contributes f=1, u=0
+    if name == "MN4":
+        f_m2, u_m2 = nodal_factors("M2", N_deg)
+        return f_m2 * f_m2, 2.0 * u_m2  # N2 shares M2's nodal factors
+    if name == "M6":
+        f_m2, u_m2 = nodal_factors("M2", N_deg)
+        return f_m2 ** 3, 3.0 * u_m2
     return 1.0, 0.0  # S2, P1 — purely solar, no nodal modulation
 
 

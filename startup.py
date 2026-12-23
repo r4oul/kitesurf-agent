@@ -113,5 +113,17 @@ if westward_ho and not any(g.get("invite_link", "").startswith("https://chat.wha
     db.commit()
     print("Added Westward Ho! WhatsApp group.")
 
+# Every boot: refresh each beach's stored tide constituents from tidal_stations.py,
+# so station recalibrations reach the recommender without a manual migration.
+from backend.services.tidal_stations import find_nearest_station
+for beach in db.query(Beach).all():
+    station = find_nearest_station(beach.latitude, beach.longitude)
+    if beach.tide_station != station["name"] or beach.tide_constituents != station["constituents"]:
+        beach.tide_station = station["name"]
+        beach.tide_constituents = station["constituents"]
+        flag_modified(beach, "tide_constituents")
+        print(f"Synced tide constituents: {beach.name} → {station['name']}")
+db.commit()
+
 db.close()
 print("Startup complete.")
